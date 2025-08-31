@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidney, Adrenal & Ureteric Tumors Synoptic Reporting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kidney, Adrenal & Ureteric Tumors</h1>
+            <p>Comprehensive Synoptic Pathology Reporting System</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="specimen">Specimen Received</button>
+            <button class="nav-tab" data-tab="gross">Gross Findings</button>
+            <button class="nav-tab" data-tab="margins">Margins</button>
+            <button class="nav-tab" data-tab="nodes">Lymph Nodes</button>
+            <button class="nav-tab" data-tab="histology">Histology</button>
+            <button class="nav-tab" data-tab="ihc">Immunohistochemistry</button>
+            <button class="nav-tab" data-tab="impression">Impression</button>
+        </div>
+
+        <div class="content">
+            <!-- Specimen Received Tab -->
+            <div id="specimen-tab" class="tab-content active">
+                <div class="section">
+                    <h2 class="section-title">Primary Specimen</h2>
+                    
+                    <div class="form-group">
+                        <label>Primary Specimen (Single Selection)</label>
+                        <select id="specimen-type">
+                            <option value="">Select Specimen Type</option>
+                            <option value="adrenalectomy-partial">Adrenalectomy - Partial</option>
+                            <option value="adrenalectomy-total">Adrenalectomy - Total</option>
+                            <option value="partial-nephrectomy">Partial Nephrectomy</option>
+                            <option value="radical-nephrectomy">Radical Nephrectomy</option>
+                            <option value="total-nephrectomy">Total Nephrectomy</option>
+                            <option value="nephroureterectomy">Nephroureterectomy with bladder cuff</option>
+                            <option value="segmental-ureterectomy">Segmental Ureterectomy</option>
+                            <option value="total-ureterectomy">Total Ureterectomy with bladder cuff</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comprising of</label>
+                        <div id="comprising-options" class="checkbox-group">
+                            <!-- Dynamically populated based on specimen type -->
+                        </div>
+                    </div>
+
+                    <div id="dimension-fields" class="form-group">
+                        <!-- Dynamically generated dimension fields -->
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comments</label>
+                        <textarea id="specimen-comments" placeholder="Enter any additional comments..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Lymph Nodes</h2>
+                    
+                    <div class="form-group">
+                        <label>Regional Lymph Nodes</label>
+                        <button class="btn btn-add" id="add-regional-node">+ Add Regional Node</button>
+                        <div id="regional-nodes-list" style="margin-top: 15px;">
+                            <!-- Dynamically added regional nodes -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Non-Regional Lymph Nodes</label>
+                        <button class="btn btn-add" id="add-non-regional-node">+ Add Non-Regional Node</button>
+                        <div id="non-regional-nodes-list" style="margin-top: 15px;">
+                            <!-- Dynamically added non-regional nodes -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Other Specimens</h2>
+                    <button class="btn btn-add" id="add-other-specimen">+ Add Other Specimen</button>
+                    <div id="other-specimens-list" style="margin-top: 15px;">
+                        <!-- Dynamically added other specimens -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gross Findings Tab -->
+            <div id="gross-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Specimen Assessment</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Specimen Orientation</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="specimen-oriented" value="oriented">
+                                    Oriented
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="specimen-oriented" value="unoriented">
+                                    Unoriented
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tumor Identified</label>
+                            <select id="tumor-identified">
+                                <option value="">Select</option>
+                                <option value="not-identified">Not Identified</option>
+                                <option value="identified">Identified</option>
+                                <option value="uncertain">Uncertain</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Number of Tumors/Lesions</label>
+                            <select id="tumor-count">
+                                <option value="">Select</option>
+                                <option value="single">Single</option>
+                                <option value="multiple">Multiple</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="tumor-number-field" style="display: none;">
+                            <label>Number of Tumors</label>
+                            <input type="number" id="tumor-number" min="2" value="2">
+                        </div>
+
+                        <div class="form-group" id="tumor-focality-field" style="display: none;">
+                            <label>Focality</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="tumor-focality" value="unifocal">
+                                    Unifocal
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="tumor-focality" value="multifocal">
+                                    Multifocal
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tumor-details-container">
+                    <!-- Dynamically generated tumor forms -->
+                </div>
+            </div>
+
+            <!-- Margins Tab -->
+            <div id="margins-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Resection Margins</h2>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="margins-not-assessable">
+                            Margins not assessable
+                        </label>
+                    </div>
+
+                    <button class="btn btn-add" id="add-margin-btn">+ Add Margin</button>
+                    
+                    <div class="table-container">
+                        <table id="margins-table">
+                            <thead>
+                                <tr>
+                                    <th>Resection Margin</th>
+                                    <th>Involvement by Tumor/Lesion</th>
+                                    <th>Distance from TM/Lesion (cm)</th>
+                                    <th>Sampling Method</th>
+                                    <th>Comments</th>
+                                    <th>Section No</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Default margins based on specimen type -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lymph Nodes Tab -->
+            <div id="nodes-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Regional Lymph Nodes</h2>
+                    <button class="btn btn-add" id="add-regional-specimen">+ Add Regional Node Specimen</button>
+                    <div id="regional-nodes-container">
+                        <!-- Dynamically generated regional node specimens -->
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Non-Regional Lymph Nodes</h2>
+                    <div class="table-container">
+                        <table id="non-regional-nodes-table">
+                            <thead>
+                                <tr>
+                                    <th>Level of Node</th>
+                                    <th>No. of Nodes</th>
+                                    <th>Size of Largest Node (cm)</th>
+                                    <th>Gross Involvement</th>
+                                    <th>Extranodal Extension</th>
+                                    <th>Largest Dimension of Metastases (cm)</th>
+                                    <th>Soft Tissue Deposit</th>
+                                    <th>Comment</th>
+                                    <th>Section No</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically added rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histology Tab -->
+            <div id="histology-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Primary Specimen Histology</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tumor Identified</label>
+                            <select id="histology-tumor-identified">
+                                <option value="">Select</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                                <option value="residual-viable">Residual viable tumor</option>
+                                <option value="no-residual">No residual viable tumor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Histologies/Tumors</label>
+                            <select id="histology-morphology">
+                                <option value="">Select</option>
+                                <option value="similar">All tumors show similar morphology</option>
+                                <option value="different">Tumors show different histology</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="histology-details-container">
+                    <!-- Dynamically generated histology forms -->
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Other Tumor Related Features</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tumor Regression Grade (For post-therapy cases)</label>
+                            <select id="regression-grade">
+                                <option value="">Select</option>
+                                <option value="cannot-assess">Cannot assess</option>
+                                <option value="complete-necrosis">Complete necrosis</option>
+                                <option value="incomplete-necrosis">Incomplete necrosis (%)</option>
+                                <option value="no-necrosis">No necrosis</option>
+                                <option value="I">I</option>
+                                <option value="II">II</option>
+                                <option value="III">III</option>
+                                <option value="IV">IV</option>
+                                <option value="V">V</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Necrosis</label>
+                            <select id="histology-necrosis">
+                                <option value="">Select</option>
+                                <option value="absent">Absent</option>
+                                <option value="present">Present</option>
+                                <option value="focal">Focal</option>
+                                <option value="extensive">Extensive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Perineural Invasion</label>
+                            <select id="perineural-invasion">
+                                <option value="">Select</option>
+                                <option value="absent">Absent</option>
+                                <option value="present">Present</option>
+                                <option value="focal">Focal</option>
+                                <option value="extensive">Extensive</option>
+                            </select>
+                            <div id="perineural-location" style="display:none; margin-top:10px;">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="intratumoral">Intratumoral
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="extratumoral">Extratumoral
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Vascular Invasion (Viable Tumor Thrombus)</label>
+                            <select id="vascular-invasion">
+                                <option value="">Select</option>
+                                <option value="absent">Absent</option>
+                                <option value="present">Present</option>
+                            </select>
+                            <div id="vascular-location" style="display:none; margin-top:10px;">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="renal-vein">Renal vein
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="segmental-branches">Segmental branches
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="inferior-vena-cava">Inferior vena cava
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lymphovascular Invasion (excluding renal vein, segmental branches, IVC)</label>
+                            <select id="lymphovascular-invasion">
+                                <option value="">Select</option>
+                                <option value="absent">Absent</option>
+                                <option value="present">Present</option>
+                                <option value="focal">Focal</option>
+                                <option value="extensive">Extensive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Histological Findings</label>
+                        <textarea id="additional-histological-findings" placeholder="Enter any additional findings"></textarea>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Other Findings</h2>
+                    
+                    <div class="form-group">
+                        <label>Additional Pathologic Findings</label>
+                        <div class="checkbox-group" id="additional-pathologic-findings">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="unremarkable">Unremarkable
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="inflammation">Inflammation
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="cystitis-cystica">Cystitis cystica
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="cystitis-glandularis">Cystitis cystica et glandularis
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="chronic-pyelonephritis">Chronic pyelonephritis
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="chronic-tubulointerstitial">Chronic tubulointerstitial disease
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="vasculitis">Vasculitis
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Immunohistochemistry Tab -->
+            <div id="ihc-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Immunohistochemistry Results</h2>
+                    
+                    <button class="btn btn-add" id="add-ihc-marker">+ Add Marker</button>
+                    
+                    <div class="table-container" style="margin-top: 15px;">
+                        <table id="ihc-markers-table">
+                            <thead>
+                                <tr>
+                                    <th>Marker</th>
+                                    <th>Result</th>
+                                    <th>Proportion of Cells Stained</th>
+                                    <th>Intensity</th>
+                                    <th>Location</th>
+                                    <th>Comment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically added markers -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impression Tab -->
+            <div id="impression-tab" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">Diagnostic Impression</h2>
+                    
+                    <button class="btn btn-add" id="add-impression-site">+ Add Site</button>
+                    
+                    <div id="impression-sites-container">
+                        <!-- Dynamically added impression sites -->
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Additional Comments</h2>
+                    <textarea id="impression-comments" style="width: 100%; min-height: 150px;" placeholder="Enter additional comments..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-bar">
+            <div>
+                <span>Report Status: </span>
+                <span id="report-status" class="badge">Draft</span>
+            </div>
+            <div>
+                <button class="btn btn-secondary" id="save-draft-btn">Save Draft</button>
+                <button class="btn btn-secondary" id="validate-btn">Validate</button>
+                <button class="btn btn-primary" id="generate-report-btn">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+
+
